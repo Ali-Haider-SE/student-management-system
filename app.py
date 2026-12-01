@@ -1,8 +1,9 @@
 """Flask routes: thin handlers that delegate to the service layer."""
 from flask import Flask, jsonify, render_template, request
 
-from constants import (ERR_NOT_FOUND, HTTP_BAD_REQUEST, HTTP_CREATED,
-                       HTTP_NOT_FOUND, HTTP_OK)
+from constants import (ERR_MODE, ERR_NOT_FOUND, HTTP_BAD_REQUEST, HTTP_CREATED,
+                       HTTP_NOT_FOUND, HTTP_OK, VALID_MODES)
+from processing import process
 from services import StudentService, ValidationError
 
 app = Flask(__name__)
@@ -45,6 +46,15 @@ def delete_student(student_id: int):
     if not service.delete(student_id):
         return jsonify({"error": ERR_NOT_FOUND}), HTTP_NOT_FOUND
     return jsonify({"message": "student deleted"}), HTTP_OK
+
+
+@app.route("/process", methods=["GET"])
+def process_jobs():
+    """Run four simulated jobs using ?mode=sequential|threaded|async."""
+    mode = request.args.get("mode", "")
+    if mode not in VALID_MODES:
+        return jsonify({"error": ERR_MODE}), HTTP_BAD_REQUEST
+    return jsonify(process(mode)), HTTP_OK
 
 
 if __name__ == "__main__":
