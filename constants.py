@@ -6,7 +6,7 @@ MAX_MARK: float = 100
 
 # (minimum mark, grade) pairs checked from highest to lowest.
 GRADE_THRESHOLDS = (
-    (90, "A"),
+    (85, "A"),
     (70, "B"),
     (60, "C"),
     (50, "D"),
