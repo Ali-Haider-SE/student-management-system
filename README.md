@@ -3,4 +3,4 @@
 Flask web app + JSON API for student records (SCD Lab CCA).
 
 ## Run
-    python app.py
+    flask --app app run   # (feature branch)
