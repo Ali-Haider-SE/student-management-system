@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Student Management System</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><h1>Student Management System</h1><p>Software Construction and Development Lab &middot; Air University</p></header>
+<main>
+<section class="card"><h2 id="form-title">Add Student</h2>
+<form id="student-form"><input type="hidden" id="sid">
+<label>Name <input id="name" required placeholder="e.g. Ali Haider"></label>
+<label>Mark (0-100) <input id="mark" type="number" step="any" required placeholder="e.g. 88"></label>
+<button type="submit" id="save-btn">Add Student</button><button type="button" id="cancel-btn" hidden>Cancel</button></form>
+<p id="msg" role="status"></p></section>
+<section class="card"><h2>Student Records</h2>
+<table><thead><tr><th>ID</th><th>Name</th><th>Mark</th><th>Grade</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty">No records yet.</p></section>
+</main>
+<script src="/static/app.js"></script></body></html>
